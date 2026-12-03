@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: smart-biometric-security
+    runtime: node
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: BLYNK_AUTH_TOKEN
+        sync: false

@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090f1c">
+  <meta name="description" content="Live monitoring dashboard for the Smart Biometric Security System.">
+  <title>Smart Biometric Security System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#">
+        <span class="brand-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8 20 6v5.8c0 5-3.4 8.2-8 9.7-4.6-1.5-8-4.7-8-9.7V6l8-3.2Z"/><path d="M8.8 12.1 11 14.3l4.5-4.6"/></svg></span>
+        <span><strong>SECURE<span>HOME</span></strong><small>BIOMETRIC CONTROL</small></span>
+      </a>
+      <div class="side-label">WORKSPACE</div>
+      <a class="nav-item active" href="#overview"><span class="nav-icon">▦</span> Overview</a>
+      <a class="nav-item" href="#activity"><span class="nav-icon">◷</span> Activity</a>
+      <div class="side-label system-label">SYSTEM</div>
+      <div class="device-mini">
+        <span class="device-icon">⌁</span>
+        <span><b>ESP32 controller</b><small id="sideConnection">Waiting for data</small></span>
+        <i class="status-dot" id="sideDot"></i>
+      </div>
+      <div class="sidebar-bottom">
+        <div class="secure-note"><span class="lock-icon">⌑</span><div><b>Secure connection</b><small>Data served through backend</small></div></div>
+        <small class="version">SMART BIOMETRIC SECURITY · V1.0</small>
+      </div>
+    </aside>
+
+    <main class="main-content" id="overview">
+      <header class="topbar">
+        <div class="mobile-brand"><span class="brand-mark small-mark">⌑</span><b>SECUREHOME</b></div>
+        <div class="breadcrumb">Workspace <span>/</span> <b>Overview</b></div>
+        <div class="top-actions">
+          <span class="live-pill"><i></i> LIVE MONITORING</span>
+          <button class="icon-button" id="refreshButton" aria-label="Refresh data" title="Refresh data">↻</button>
+          <div class="avatar">SB</div>
+        </div>
+      </header>
+
+      <section class="page-heading">
+        <div><div class="eyebrow">SECURITY OPERATIONS</div><h1>Smart Biometric <span>Security System</span></h1><p>Monitor authentication activity and your connected security device.</p></div>
+        <div class="updated-card"><span class="pulse-ring"></span><div><small>LAST SYNC</small><b id="lastSync">Waiting for connection</b></div></div>
+      </section>
+
+      <section class="connection-banner" id="connectionBanner">
+        <div class="banner-symbol">⌁</div><div><b id="connectionTitle">Connecting to Blynk Cloud</b><p id="connectionMessage">Reading your five configured datastreams.</p></div>
+        <span class="banner-state" id="connectionState">CONNECTING</span>
+      </section>
+
+      <section class="section-heading"><div><h2>Live overview</h2><p>Your device telemetry at a glance</p></div><span class="section-meta">AUTO-REFRESH · 5 SEC</span></section>
+
+      <section class="metrics-grid">
+        <article class="metric-card status-card">
+          <div class="metric-top"><span class="metric-label">ACCESS STATUS</span><span class="metric-icon green-icon">⌑</span></div>
+          <div class="status-value" id="accessStatus"><span class="status-indicator neutral"></span> Waiting</div>
+          <div class="metric-foot"><span id="accessCaption">Latest authentication result</span><span class="tiny-tag" id="accessTag">V0</span></div>
+        </article>
+        <article class="metric-card">
+          <div class="metric-top"><span class="metric-label">FINGERPRINT ID</span><span class="metric-icon purple-icon">◉</span></div>
+          <div class="metric-value" id="fingerprintId">—</div>
+          <div class="metric-foot"><span>Matched template identifier</span><span class="tiny-tag">V1</span></div>
+        </article>
+        <article class="metric-card temperature-card">
+          <div class="metric-top"><span class="metric-label">AMBIENT TEMPERATURE</span><span class="metric-icon orange-icon">♨</span></div>
+          <div class="temp-line"><div class="metric-value" id="temperature">—<small>°C</small></div><div class="temp-gauge"><div class="gauge-track"><div class="gauge-fill" id="temperatureFill"></div></div><small>ROOM SENSOR</small></div></div>
+          <div class="metric-foot"><span>DS3231 temperature reading</span><span class="tiny-tag">V2</span></div>
+        </article>
+        <article class="metric-card">
+          <div class="metric-top"><span class="metric-label">SUCCESSFUL ACCESS COUNT</span><span class="metric-icon blue-icon">↗</span></div>
+          <div class="metric-value" id="accessCounter">—</div>
+          <div class="metric-foot"><span>Total accepted entries</span><span class="tiny-tag">V3</span></div>
+        </article>
+      </section>
+
+      <section class="content-grid">
+        <article class="panel chart-panel">
+          <div class="panel-heading"><div><h3>Temperature activity</h3><p>Readings collected while this dashboard is open</p></div><span class="chart-legend"><i></i> Temperature</span></div>
+          <div class="chart-wrap"><canvas id="temperatureChart" aria-label="Temperature readings chart"></canvas><div class="chart-empty" id="chartEmpty">Waiting for temperature readings…</div></div>
+          <div class="chart-footer"><span>LIVE SESSION</span><span id="chartRange">No readings yet</span></div>
+        </article>
+        <article class="panel access-panel">
+          <div class="panel-heading"><div><h3>Last authentication</h3><p>Most recent result from V0</p></div><span class="shield-mini">⌑</span></div>
+          <div class="auth-visual" id="authVisual"><div class="auth-orbit"><span>⌑</span></div><b id="authHeadline">Awaiting scan</b><small id="authSubline">Place a finger on the sensor</small></div>
+          <div class="auth-detail"><span>Fingerprint ID</span><b id="authFinger">—</b></div>
+          <div class="auth-detail"><span>Recorded time</span><b id="authTime">—</b></div>
+        </article>
+      </section>
+
+      <section class="panel activity-panel" id="activity">
+        <div class="panel-heading activity-heading"><div><h3>Recent dashboard updates</h3><p>Changes observed during this browser session</p></div><span class="history-count" id="historyCount">0 UPDATES</span></div>
+        <div class="table-wrap"><table><thead><tr><th>EVENT</th><th>FINGERPRINT ID</th><th>STATUS</th><th>OBSERVED AT</th></tr></thead><tbody id="activityRows"><tr><td colspan="4" class="empty-row">No updates yet. Activity will appear as Blynk values change.</td></tr></tbody></table></div>
+        <div class="activity-note">This table records changes seen by this browser only. It is not a historical log retrieved from Blynk.</div>
+      </section>
+
+      <footer><span>© <span id="year"></span> Smart Biometric Security System</span><span><i class="footer-dot"></i> Blynk Cloud data bridge · Read-only dashboard</span></footer>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="/app.js"></script>
+</body>
+</html>
