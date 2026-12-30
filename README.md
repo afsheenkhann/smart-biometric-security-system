@@ -19,6 +19,7 @@ The system combines biometric identification with a digital monitoring interface
 
 ## 🛠️ Technologies Used
 
+- ESP-32 microcontroller
 - HTML, CSS and JavaScript
 - Node.js
 - Blynk IoT Platform
